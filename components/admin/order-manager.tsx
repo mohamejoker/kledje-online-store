@@ -5,7 +5,10 @@ import { useState, useTransition, type ChangeEvent } from 'react'
 import { updateOrderStatusAction } from '@/app/actions/orders'
 import type { Order, OrderItem } from '@/lib/db/schema'
 import { formatDateTime, formatPrice } from '@/lib/format'
-import { ORDER_STATUSES, type OrderStatus } from '@/lib/validation'
+import {
+  ORDER_STATUS_TRANSITIONS,
+  type OrderStatus,
+} from '@/lib/validation'
 import { errorClassName, labelClassName } from '@/lib/ui-classes'
 
 export type OrderWithItems = Order & { items: OrderItem[] }
@@ -22,7 +25,12 @@ function OrderCard({ order }: { order: OrderWithItems }) {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
   const [error, setError] = useState<string | null>(null)
-  const isCancelled = order.status === 'cancelled'
+  const currentStatus = order.status as OrderStatus
+  const availableStatuses = [
+    currentStatus,
+    ...(ORDER_STATUS_TRANSITIONS[currentStatus] ?? []),
+  ]
+  const isTerminal = (ORDER_STATUS_TRANSITIONS[currentStatus] ?? []).length === 0
 
   function handleStatusChange(event: ChangeEvent<HTMLSelectElement>) {
     const nextStatus = event.target.value as OrderStatus
@@ -56,10 +64,10 @@ function OrderCard({ order }: { order: OrderWithItems }) {
             id={`order-status-${order.id}`}
             value={order.status}
             onChange={handleStatusChange}
-            disabled={isPending || isCancelled}
+            disabled={isPending || isTerminal}
             className="min-h-11 rounded-xl border border-input bg-input px-3 text-base text-foreground disabled:opacity-60"
           >
-            {ORDER_STATUSES.map((status) => (
+            {availableStatuses.map((status) => (
               <option key={status} value={status}>
                 {STATUS_LABELS[status]}
               </option>

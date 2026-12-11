@@ -10,6 +10,7 @@ import { requireAdmin } from '@/lib/session'
 import {
   MAX_UNITS_PER_ORDER,
   MAX_UNITS_PER_PRODUCT,
+  canTransitionOrderStatus,
   orderInputSchema,
   orderStatusSchema,
 } from '@/lib/validation'
@@ -57,6 +58,10 @@ export async function placeOrderAction(input: unknown): Promise<PlaceOrderResult
 
   try {
     const placed = await db.transaction(async (tx) => {
+      await tx.execute(
+        sql`select pg_advisory_xact_lock(hashtextextended(${customerPhone}, 90210))`,
+      )
+
       const [{ recentOrders }] = await tx
         .select({ recentOrders: count() })
         .from(orders)
@@ -158,8 +163,8 @@ export async function updateOrderStatusAction(
 
       if (!current) throw new OrderError('الطلب غير موجود')
       if (current.status === nextStatus) return
-      if (current.status === 'cancelled') {
-        throw new OrderError('الطلب الملغي لا يمكن إعادة تفعيله')
+      if (!canTransitionOrderStatus(current.status, nextStatus)) {
+        throw new OrderError('لا يمكن نقل الطلب إلى هذه الحالة')
       }
 
       if (nextStatus === 'cancelled') {

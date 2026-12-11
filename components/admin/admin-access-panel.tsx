@@ -71,7 +71,7 @@ export function AdminAccessPanel({ admins }: { admins: AdminUser[] }) {
           </p>
         )}
         {success && (
-          <p role="status" className="text-sm font-medium text-accent">
+          <p role="status" className="text-sm font-medium text-primary">
             {success}
           </p>
         )}
