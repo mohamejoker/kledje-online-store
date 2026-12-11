@@ -50,7 +50,7 @@ export function ProductCard({ product }: { product: StorefrontProduct }) {
       <div className="flex flex-1 flex-col gap-2 p-3">
         <p className="text-xs font-semibold text-primary">{product.category}</p>
         <h3 className="line-clamp-2 text-base leading-snug font-bold text-pretty">
-          <Link href={detailHref} className="transition-colors hover:text-accent">
+          <Link href={detailHref} className="transition-colors hover:text-primary">
             {product.name}
           </Link>
         </h3>

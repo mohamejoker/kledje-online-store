@@ -49,7 +49,7 @@ export function ProductDetail({ product }: { product: StorefrontProduct }) {
       </div>
 
       <div className="flex flex-col gap-4 md:w-1/2 md:py-4">
-        <p className="text-sm font-semibold text-accent">{product.category}</p>
+        <p className="text-sm font-semibold text-primary">{product.category}</p>
         <h1 className="text-3xl leading-tight font-bold text-balance md:text-4xl">
           {product.name}
         </h1>

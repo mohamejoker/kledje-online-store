@@ -48,7 +48,7 @@ export default async function AdminSignInPage({
           {isSignUp ? 'عندك حساب؟ ' : 'مش عندك حساب؟ '}
           <Link
             href={isSignUp ? '/admin/sign-in' : '/admin/sign-in?mode=sign-up'}
-            className="inline-flex min-h-11 items-center font-bold text-accent underline-offset-4 hover:underline"
+            className="inline-flex min-h-11 items-center font-bold text-primary underline-offset-4 hover:underline"
           >
             {isSignUp ? 'سجلي دخولك' : 'أنشئي حساباً'}
           </Link>
